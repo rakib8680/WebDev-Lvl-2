@@ -1,8 +1,8 @@
-import { AnyZodObject } from 'zod';
+import { ZodObject } from 'zod';
 import catchAsync from '../utils/catchAsync';
 
 // middleware for validating data
-const validateRequest = (schema: AnyZodObject) => {
+const validateRequest = (schema: ZodObject) => {
   return catchAsync(async (req, res, next) => {
     // validate data here
     await schema.partial().parseAsync({ body: req.body, cookies: req.cookies });

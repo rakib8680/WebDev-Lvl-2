@@ -33,7 +33,7 @@ const createEnrolledCourseIntoDB = async (
     throw new AppError(httpStatus.BAD_GATEWAY, 'Room is full !');
   }
 
-  const student = await StudentModel.findOne({ id: userId }, { _id: 1 });
+  const student = await StudentModel.findOne({ id: userId }).select('_id');
   if (!student) {
     throw new AppError(httpStatus.NOT_FOUND, 'Student not found !');
   }
@@ -215,7 +215,7 @@ const updateEnrolledCourseMarksIntoDB = async (
     throw new AppError(httpStatus.NOT_FOUND, 'Student not found !');
   }
 
-  const faculty = await Faculty.findOne({ id: facultyId }, { _id: 1 });
+  const faculty = await Faculty.findOne({ id: facultyId }).select('_id');
   if (!faculty) {
     throw new AppError(httpStatus.NOT_FOUND, 'Faculty not found !');
   }
@@ -258,7 +258,7 @@ const updateEnrolledCourseMarksIntoDB = async (
   }
 
   const result = await EnrolledCourse.findOneAndUpdate(
-    isCourseBelongToFaculty._id,
+    { _id: isCourseBelongToFaculty._id },
     modifiedData,
     { new: true },
   );

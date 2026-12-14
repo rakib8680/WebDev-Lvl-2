@@ -2,9 +2,9 @@ import BlogDetails from "@/components/ui/BlogDetails";
 import { TBlog } from "@/types";
 
 type TBlogDetailsParams = {
-  params: {
+  params: Promise<{
     blogId: string;
-  };
+  }>;
 };
 
 
@@ -19,7 +19,8 @@ export const generateStaticParams = async () => {
 
 
 const BlogDetailsPage = async ({ params }: TBlogDetailsParams) => {
-  const res = await fetch(`http://localhost:5000/blogs/${params.blogId}`, {
+  const { blogId } = await params;
+  const res = await fetch(`http://localhost:5000/blogs/${blogId}`, {
     cache: "no-store",
   });
   const blog = await res.json();

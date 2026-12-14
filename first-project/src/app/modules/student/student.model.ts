@@ -84,19 +84,16 @@ const studentSchema = new Schema<Student, StudentModelInterface>({
 });
 
 // // Query Middleware
-studentSchema.pre('find', function (next) {
+studentSchema.pre('find', function () {
   this.find({ isDeleted: { $ne: true } });
-  next();
 });
 
-studentSchema.pre('findOne', function (next) {
+studentSchema.pre('findOne', function () {
   this.find({ isDeleted: { $ne: true } });
-  next();
 });
 
-studentSchema.pre('aggregate', function (next) {
+studentSchema.pre('aggregate', function () {
   this.pipeline().unshift({ $match: { isDeleted: { $ne: true } } });
-  next();
 });
 
 // custom static method

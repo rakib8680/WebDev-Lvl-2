@@ -45,7 +45,7 @@ const academicDepartmentSchema = new Schema<TAcademicDepartment>(
 
 
 // check department exist or not before update
-academicDepartmentSchema.pre('findOneAndUpdate', async function (next) {
+academicDepartmentSchema.pre('findOneAndUpdate', async function () {
   const query = this.getQuery();
 
   const isDepartmentExist = await AcademicDepartment.findOne(query);
@@ -53,9 +53,6 @@ academicDepartmentSchema.pre('findOneAndUpdate', async function (next) {
   if (!isDepartmentExist) {
     throw new AppError(httpStatus.NOT_FOUND,'Department does not exist');
   }
-  
-  next();
-
 });
 
 

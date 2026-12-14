@@ -110,19 +110,16 @@ facultySchema.virtual('fullName').get(function () {
 });
 
 // filter out deleted documents
-facultySchema.pre('find', function (next) {
+facultySchema.pre('find', function () {
   this.find({ isDeleted: { $ne: true } });
-  next();
 });
 
-facultySchema.pre('findOne', function (next) {
+facultySchema.pre('findOne', function () {
   this.find({ isDeleted: { $ne: true } });
-  next();
 });
 
-facultySchema.pre('aggregate', function (next) {
+facultySchema.pre('aggregate', function () {
   this.pipeline().unshift({ $match: { isDeleted: { $ne: true } } });
-  next();
 });
 
 //checking if user is already exist!

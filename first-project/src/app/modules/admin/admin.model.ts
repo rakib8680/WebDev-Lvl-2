@@ -104,19 +104,16 @@ adminSchema.virtual('fullName').get(function () {
 });
 
 // filter out deleted documents
-adminSchema.pre('find', function (next) {
+adminSchema.pre('find', function () {
   this.find({ isDeleted: { $ne: true } });
-  next();
 });
 
-adminSchema.pre('findOne', function (next) {
+adminSchema.pre('findOne', function () {
   this.find({ isDeleted: { $ne: true } });
-  next();
 });
 
-adminSchema.pre('aggregate', function (next) {
+adminSchema.pre('aggregate', function () {
   this.pipeline().unshift({ $match: { isDeleted: { $ne: true } } });
-  next();
 });
 
 //checking if user is already exist!

@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { FilterQuery, Query } from 'mongoose';
+import { Query, QueryFilter } from 'mongoose';
 
 class QueryBuilder<T> {
   constructor(
@@ -16,7 +16,7 @@ class QueryBuilder<T> {
           (field) =>
             ({
               [field]: { $regex: searchTerm, $options: 'i' },
-            }) as FilterQuery<T>,
+            }) as QueryFilter<T>,
         ),
       });
     }
@@ -30,7 +30,7 @@ class QueryBuilder<T> {
     const excludeFields = ['searchTerm', 'sort', 'limit', 'page', 'fields'];
     excludeFields.forEach((el) => delete queryObject[el]);
 
-    this.modelQuery = this.modelQuery.find(queryObject as FilterQuery<T>);
+    this.modelQuery = this.modelQuery.find(queryObject as QueryFilter<T>);
 
     return this;
   }

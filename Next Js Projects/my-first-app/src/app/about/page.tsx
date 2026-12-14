@@ -1,5 +1,5 @@
 
-import styles from './about.module.css'
+import styles from './About.module.css'
 
 const AboutPage = () => {
   return (

@@ -39,7 +39,7 @@ const academicSemesterSchema = new Schema<TAcademicSemester>(
 
 
 // check if the semester exists or not
-academicSemesterSchema.pre('save', async function (next) {
+academicSemesterSchema.pre('save', async function () {
   const isSemesterExist = await AcademicSemester.findOne({
     name: this.name,
     year: this.year,
@@ -48,9 +48,6 @@ academicSemesterSchema.pre('save', async function (next) {
   if (isSemesterExist) {
     throw new AppError(httpStatus.NOT_FOUND,'Semester already exists');
   }
-
-  next();
-  
 });
 
 

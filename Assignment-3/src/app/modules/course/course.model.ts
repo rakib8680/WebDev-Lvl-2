@@ -45,7 +45,7 @@ const courseSchema = new Schema<TCourse>({
 });
 
 // pre middleware to calculate duration in weeks
-courseSchema.pre('save', function (next) {
+courseSchema.pre('save', function () {
   const startDate = new Date(this.startDate).getTime();
   const endDate = new Date(this.endDate).getTime();
 
@@ -53,7 +53,6 @@ courseSchema.pre('save', function (next) {
     (endDate - startDate) / (1000 * 60 * 60 * 24 * 7),
   );
   this.durationInWeeks = durationInWeeks;
-  next();
 });
 
 export const Course = model<TCourse>('Course', courseSchema);

@@ -28,7 +28,7 @@ const userSchema = new Schema<TUser, userModel>(
 );
 
 // pre save hook/middleware
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   // eslint-disable-next-line @typescript-eslint/no-this-alias
   const user = this;
   // hashed password before saving
@@ -36,13 +36,11 @@ userSchema.pre('save', async function (next) {
     user.password,
     Number(config.bcrypt_salt_rounds),
   );
-  next();
 });
 
 // post save hook/middleware
-userSchema.post('save', function (doc, next) {
+userSchema.post('save', function (doc) {
   doc.password = '';
-  next();
 });
 
 // static method

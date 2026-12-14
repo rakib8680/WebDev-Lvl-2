@@ -1,11 +1,12 @@
 import config from '../config';
 import { USER_ROLE } from '../modules/user/user.constant';
+import { TUser } from '../modules/user/user.interface';
 import { User } from '../modules/user/user.model';
 
-const superUser = {
+const superUser: TUser = {
   id: '0001',
   email: 'supermann@gmail.com',
-  password: config.super_admin_password,
+  password: config.super_admin_password ?? '',
   needsPasswordChange: false,
   role: USER_ROLE.superAdmin,
   status: 'in-progress',

@@ -6,12 +6,16 @@ import { z } from 'zod';
 const createAcademicDepartmentValidationSchema = z.object({
   body: z.object({
     name: z.string({
-      invalid_type_error: 'Academic department must be string',
-      required_error: 'Name is required',
+      error: (issue) =>
+        issue.input === undefined
+          ? 'Name is required'
+          : 'Academic department must be string',
     }),
     academicFaculty: z.string({
-      invalid_type_error: 'Academic faculty must be string',
-      required_error: 'Faculty is required',
+      error: (issue) =>
+        issue.input === undefined
+          ? 'Faculty is required'
+          : 'Academic faculty must be string',
     }),
   }),
 });
@@ -21,14 +25,18 @@ const updateAcademicDepartmentValidationSchema = z.object({
     body: z.object({
       name: z
         .string({
-          invalid_type_error: 'Academic department must be string',
-          required_error: 'Name is required',
+          error: (issue) =>
+            issue.input === undefined
+              ? 'Name is required'
+              : 'Academic department must be string',
         })
         .optional(),
       academicFaculty: z
         .string({
-          invalid_type_error: 'Academic faculty must be string',
-          required_error: 'Faculty is required',
+          error: (issue) =>
+            issue.input === undefined
+              ? 'Faculty is required'
+              : 'Academic faculty must be string',
         })
         .optional(),
     }),

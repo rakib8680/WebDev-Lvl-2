@@ -24,13 +24,12 @@ const userSchema = new Schema<TUser>({
 });
 
 // hash password before saving
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   const user = this;
   user.password = await bcrypt.hash(
     user.password,
     Number(config.bcrypt_salt_rounds),
   );
-  next();
 });
 
 export const User = model<TUser>('User', userSchema);

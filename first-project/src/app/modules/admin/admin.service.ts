@@ -74,7 +74,7 @@ const deleteAdminFromDB = async (id: string) => {
     const userId = deletedAdmin.user;
 
     const deletedUser = await User.findOneAndUpdate(
-      userId,
+      { _id: userId },
       { isDeleted: true },
       { new: true, session },
     );

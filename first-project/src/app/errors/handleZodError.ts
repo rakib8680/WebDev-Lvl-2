@@ -5,9 +5,10 @@ import { TErrorSource, TGenericErrorResponse } from "../interFace/error";
 
  // zod error handler
  const handleZodError = (err: ZodError) :TGenericErrorResponse =>  {
-    const errorSources: TErrorSource = err.issues.map((issue: ZodIssue) => {
+    const errorSources: TErrorSource = err.issues.map((issue) => {
+      const lastPath = issue?.path[issue.path.length - 1];
       return {
-        path: issue?.path[issue.path.length - 1],
+        path: typeof lastPath === 'symbol' ? lastPath.toString() : (lastPath ?? ''),
         message: issue.message,
       };
     });
